@@ -90,7 +90,7 @@ Cosas que sé que faltan o se pueden mejorar:
 
 ## Licencias de terceros
 
-El proyecto usa **iTextSharp 5.5**, licenciado bajo AGPL. Tenelo en cuenta si pensás reutilizar o distribuir el código.
+El proyecto usa **iTextSharp 5.5**, licenciado bajo AGPL.
 
 ## Autor
 
