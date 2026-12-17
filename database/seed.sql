@@ -44,41 +44,47 @@ INSERT INTO cliente (cedula_cliente, telefono, estado_cliente) VALUES
  (AES_ENCRYPT('20000002', @k), AES_ENCRYPT('098333444', @k), 0),
  (AES_ENCRYPT('20000003', @k), AES_ENCRYPT('091555666', @k), 0);
 
--- tipo_vehiculo: 0 Moto, 1 Auto, 2 Camioneta, 3 Camión | tipo_de_cliente: 0 Eventual, 2 Mensual
+-- tipo_vehiculo: 0 Auto, 1 Moto, 2 Camioneta, 3 Camión pequeño, 4 Camión utilitario | tipo_de_cliente: 0 Eventual, 2 Mensual
 INSERT INTO vehiculo (matricula, marca, modelo, tipo_vehiculo, tipo_de_cliente, cedula_cliente, estado_vehiculo) VALUES
- (AES_ENCRYPT('SAB-1234', @k), 'Fiat',    'Uno',     1, 0, AES_ENCRYPT('20000001', @k), 0),
- (AES_ENCRYPT('SBC-5678', @k), 'Honda',   'Wave',    0, 0, AES_ENCRYPT('20000002', @k), 0),
+ (AES_ENCRYPT('SAB-1234', @k), 'Fiat',    'Uno',     0, 0, AES_ENCRYPT('20000001', @k), 0),
+ (AES_ENCRYPT('SBC-5678', @k), 'Honda',   'Wave',    1, 0, AES_ENCRYPT('20000002', @k), 0),
  (AES_ENCRYPT('SCD-9012', @k), 'Ford',    'Ranger',  2, 0, AES_ENCRYPT('20000003', @k), 0);
 
 INSERT INTO vehiculo (matricula, marca, modelo, tipo_vehiculo, tipo_de_cliente, cedula_cliente, estado_vehiculo,
                       entrada_estimada, salida_estimada, plaza) VALUES
- (AES_ENCRYPT('SDE-3456', @k), 'Chevrolet', 'Onix', 1, 2, AES_ENCRYPT('20000001', @k), 0, '08:00:00', '18:00:00', 1);
+ (AES_ENCRYPT('SDE-3456', @k), 'Chevrolet', 'Onix', 0, 2, AES_ENCRYPT('20000001', @k), 0, '08:00:00', '18:00:00', 1);
 
 -- ---------------------------------------------------------------------
--- SERVICIOS: 4 tipos x 4 tipos de vehículo
+-- SERVICIOS GENERALES: 4 tipos x 5 tipos de vehículo (nombre NULL: la app
+-- muestra el tipo de servicio y el tipo de vehículo)
 -- tipo_servicio: 0 Parking, 1 Lavado, 2 Alineación, 3 Balanceo
+-- tipo_vehiculo: 0 Auto, 1 Moto, 2 Camioneta, 3 Camión pequeño, 4 Camión utilitario
 -- ---------------------------------------------------------------------
 INSERT INTO servicio (nombre, tipo_servicio, tipo_vehiculo, precio, disponibilidad, tiempo_estimado) VALUES
- ('Parking moto',      0, 0,  60, 0, '01:00:00'),
- ('Parking auto',      0, 1, 100, 0, '01:00:00'),
- ('Parking camioneta', 0, 2, 140, 0, '01:00:00'),
- ('Parking camión',    0, 3, 200, 0, '01:00:00'),
- ('Lavado moto',       1, 0, 250, 0, '00:30:00'),
- ('Lavado auto',       1, 1, 450, 0, '00:45:00'),
- ('Lavado camioneta',  1, 2, 650, 0, '01:00:00'),
- ('Lavado camión',     1, 3, 950, 0, '01:30:00'),
- ('Alineación moto',   2, 0, 400, 0, '00:30:00'),
- ('Alineación auto',   2, 1, 700, 0, '00:45:00'),
- ('Alineación camioneta', 2, 2, 900, 0, '01:00:00'),
- ('Alineación camión', 2, 3, 1300, 0, '01:30:00'),
- ('Balanceo moto',     3, 0, 350, 0, '00:30:00'),
- ('Balanceo auto',     3, 1, 600, 0, '00:45:00'),
- ('Balanceo camioneta',3, 2, 800, 0, '01:00:00'),
- ('Balanceo camión',   3, 3, 1100, 0, '01:30:00');
-vehiculo
+ (NULL, 0, 0, 100, 0, '01:00:00'),
+ (NULL, 0, 1, 60, 0, '01:00:00'),
+ (NULL, 0, 2, 140, 0, '01:00:00'),
+ (NULL, 0, 3, 200, 0, '01:00:00'),
+ (NULL, 0, 4, 260, 0, '01:00:00'),
+ (NULL, 1, 0, 450, 0, '00:45:00'),
+ (NULL, 1, 1, 250, 0, '00:45:00'),
+ (NULL, 1, 2, 650, 0, '00:45:00'),
+ (NULL, 1, 3, 950, 0, '00:45:00'),
+ (NULL, 1, 4, 1200, 0, '00:45:00'),
+ (NULL, 2, 0, 700, 0, '00:45:00'),
+ (NULL, 2, 1, 400, 0, '00:45:00'),
+ (NULL, 2, 2, 900, 0, '00:45:00'),
+ (NULL, 2, 3, 1300, 0, '00:45:00'),
+ (NULL, 2, 4, 1600, 0, '00:45:00'),
+ (NULL, 3, 0, 600, 0, '00:45:00'),
+ (NULL, 3, 1, 350, 0, '00:45:00'),
+ (NULL, 3, 2, 800, 0, '00:45:00'),
+ (NULL, 3, 3, 1100, 0, '00:45:00'),
+ (NULL, 3, 4, 1400, 0, '00:45:00');
+
 -- ---------------------------------------------------------------------
 -- NEUMÁTICOS (cada uno tiene su servicio tipo 5 = venta de neumático)
--- marca: código numérico de marca (1, 2, 3)
+-- marca: 0 Pirelli, 1 Michelin, 2 Bridgestone
 -- ---------------------------------------------------------------------
 INSERT INTO servicio (nombre, tipo_servicio, tipo_vehiculo, precio, disponibilidad, tiempo_estimado)
 VALUES (NULL, 5, NULL, 3200, 0, NULL);
@@ -91,12 +97,12 @@ INSERT INTO servicio (nombre, tipo_servicio, tipo_vehiculo, precio, disponibilid
 VALUES (NULL, 5, NULL, 2800, 0, NULL);
 SET @s2 = LAST_INSERT_ID();
 INSERT INTO neumatico (modelo, rodado, perfil, ancho, stock, marca, ruta_imagen)
-VALUES ('P1 Cinturato', 15, 65, 195, 8, 2, NULL);
+VALUES ('P1 Cinturato', 15, 65, 195, 8, 0, NULL);
 INSERT INTO pertenece (id_servicio, id_neumatico) VALUES (@s2, LAST_INSERT_ID());
 
 INSERT INTO servicio (nombre, tipo_servicio, tipo_vehiculo, precio, disponibilidad, tiempo_estimado)
 VALUES (NULL, 5, NULL, 4100, 0, NULL);
 SET @s3 = LAST_INSERT_ID();
 INSERT INTO neumatico (modelo, rodado, perfil, ancho, stock, marca, ruta_imagen)
-VALUES ('Scorpion', 17, 55, 225, 5, 3, NULL);
+VALUES ('Turanza', 17, 55, 225, 5, 2, NULL);
 INSERT INTO pertenece (id_servicio, id_neumatico) VALUES (@s3, LAST_INSERT_ID());

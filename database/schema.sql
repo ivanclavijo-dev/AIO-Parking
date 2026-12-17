@@ -3,7 +3,7 @@
 -- Reconstruido a partir de las consultas SQL del proyecto.
 --
 -- Notas:
---  * Los datos personales se guardan reciberecibecifrados con AES_ENCRYPT, por eso
+--  * Los datos personales se guardan cifrados con AES_ENCRYPT, por eso
 --    esas columnas son VARBINARY (cedula, nombre, apellido, telefono,
 --    usuario, matricula).
 --  * Los códigos numéricos (tipo_*, estado_*) se documentan en los
@@ -58,7 +58,7 @@ CREATE TABLE vehiculo (
     matricula        VARBINARY(64) NOT NULL,        -- cifrada (AES)
     marca            VARCHAR(50)   NOT NULL,
     modelo           VARCHAR(50)   NOT NULL,
-    tipo_vehiculo    TINYINT       NOT NULL,        -- 0 Moto, 1 Auto, 2 Camioneta, 3 Camión
+    tipo_vehiculo    TINYINT       NOT NULL,        -- 0 Auto, 1 Moto, 2 Camioneta, 3 Camión pequeño, 4 Camión utilitario
     tipo_de_cliente  TINYINT       NOT NULL,        -- 0 Eventual, 2 Mensual
     cedula_cliente   VARBINARY(64) NOT NULL,        -- cifrada (AES)
     estado_vehiculo  TINYINT       NOT NULL DEFAULT 0, -- 0 = activo, 1 = baja
@@ -84,7 +84,7 @@ CREATE TABLE servicio (
     id_servicio      INT          NOT NULL AUTO_INCREMENT,
     nombre           VARCHAR(100) NULL,
     tipo_servicio    TINYINT      NOT NULL,         -- 0 Parking, 1 Lavado, 2 Alineación, 3 Balanceo, 5 Venta de neumático
-    tipo_vehiculo    TINYINT      NULL,             -- 0 Moto, 1 Auto, 2 Camioneta, 3 Camión (NULL en neumáticos)
+    tipo_vehiculo    TINYINT      NULL,             -- 0 Auto, 1 Moto, 2 Camioneta, 3 Camión pequeño, 4 Camión utilitario (NULL en neumáticos)
     precio           INT          NOT NULL,
     disponibilidad   TINYINT      NOT NULL DEFAULT 0, -- 0 = disponible, 1 = baja
     tiempo_estimado  TIME         NULL,
@@ -98,7 +98,7 @@ CREATE TABLE neumatico (
     perfil        INT          NOT NULL,
     ancho         INT          NOT NULL,
     stock         INT          NOT NULL DEFAULT 0,
-    marca         INT          NOT NULL,            -- código de marca (la app lo lee como entero)
+    marca         INT          NOT NULL,            -- 0 Pirelli, 1 Michelin, 2 Bridgestone
     ruta_imagen   VARCHAR(255) NULL,
     PRIMARY KEY (id_neumatico)
 ) ENGINE=InnoDB;
