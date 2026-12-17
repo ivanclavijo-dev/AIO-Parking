@@ -8,6 +8,7 @@ Sistema de gestión de estacionamientos de escritorio, desarrollado como **proye
 
 <!-- Reemplazá estas rutas con tus capturas (carpeta /docs) -->
 ![Login](docs/login.png)
+![Home](docs/home.png)
 ![Plazas](docs/plazas.png)
 ![Facturación](docs/facturacion.png)
 
