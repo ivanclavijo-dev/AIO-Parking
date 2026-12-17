@@ -1,0 +1,812 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="..\packages\SixLabors.ImageSharp.3.1.5\build\SixLabors.ImageSharp.props" Condition="Exists('..\packages\SixLabors.ImageSharp.3.1.5\build\SixLabors.ImageSharp.props')" />
+  <Import Project="..\packages\Blazored.Toast.4.2.1\build\Blazored.Toast.props" Condition="Exists('..\packages\Blazored.Toast.4.2.1\build\Blazored.Toast.props')" />
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{85DF85F6-BEA5-4CE9-8766-4B5E4251B524}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>AIO_Parking</RootNamespace>
+    <AssemblyName>AIO_Parking</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <Deterministic>true</Deterministic>
+    <IsWebBootstrapper>false</IsWebBootstrapper>
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
+    <PublishUrl>C:\Users\Dahiana Basigaluz\Desktop\</PublishUrl>
+    <Install>true</Install>
+    <InstallFrom>Disk</InstallFrom>
+    <UpdateEnabled>false</UpdateEnabled>
+    <UpdateMode>Foreground</UpdateMode>
+    <UpdateInterval>7</UpdateInterval>
+    <UpdateIntervalUnits>Days</UpdateIntervalUnits>
+    <UpdatePeriodically>false</UpdatePeriodically>
+    <UpdateRequired>false</UpdateRequired>
+    <MapFileExtensions>true</MapFileExtensions>
+    <ApplicationRevision>3</ApplicationRevision>
+    <ApplicationVersion>1.0.0.%2a</ApplicationVersion>
+    <UseApplicationTrust>false</UseApplicationTrust>
+    <PublishWizardCompleted>true</PublishWizardCompleted>
+    <BootstrapperEnabled>true</BootstrapperEnabled>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <UseVSHostingProcess>true</UseVSHostingProcess>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup>
+    <StartupObject>AIO_Parking.Program</StartupObject>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ManifestCertificateThumbprint>47D1667D19A7DF196F612844B2E5A3CDE7EEA854</ManifestCertificateThumbprint>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ManifestKeyFile>AIO_Parking_TemporaryKey.pfx</ManifestKeyFile>
+  </PropertyGroup>
+  <PropertyGroup>
+    <GenerateManifests>true</GenerateManifests>
+  </PropertyGroup>
+  <PropertyGroup>
+    <SignManifests>false</SignManifests>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ApplicationIcon>AIOParkingLogo.ico</ApplicationIcon>
+  </PropertyGroup>
+  <PropertyGroup />
+  <PropertyGroup>
+    <NoWin32Manifest>true</NoWin32Manifest>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="AIO_Parking">
+      <HintPath>bin\Release\AIO_Parking.exe</HintPath>
+    </Reference>
+    <Reference Include="BouncyCastle.Cryptography, Version=2.0.0.0, Culture=neutral, PublicKeyToken=072edcf4a5328938, processorArchitecture=MSIL">
+      <HintPath>..\packages\BouncyCastle.Cryptography.2.3.1\lib\net461\BouncyCastle.Cryptography.dll</HintPath>
+    </Reference>
+    <Reference Include="Calendario">
+      <HintPath>..\Calendario.dll</HintPath>
+    </Reference>
+    <Reference Include="FontAwesome.Sharp, Version=6.6.0.0, Culture=neutral, PublicKeyToken=d16d1e4e568ec10f, processorArchitecture=MSIL">
+      <HintPath>..\packages\FontAwesome.Sharp.6.6.0\lib\net48\FontAwesome.Sharp.dll</HintPath>
+    </Reference>
+    <Reference Include="Google.Protobuf, Version=3.28.2.0, Culture=neutral, PublicKeyToken=a7d26565bac4d604, processorArchitecture=MSIL">
+      <HintPath>..\packages\Google.Protobuf.3.28.2\lib\net45\Google.Protobuf.dll</HintPath>
+    </Reference>
+    <Reference Include="ICSharpCode.SharpZipLib, Version=1.4.2.13, Culture=neutral, PublicKeyToken=1b03e6acf1164f73, processorArchitecture=MSIL">
+      <HintPath>..\packages\SharpZipLib.1.4.2\lib\netstandard2.0\ICSharpCode.SharpZipLib.dll</HintPath>
+    </Reference>
+    <Reference Include="K4os.Compression.LZ4, Version=1.3.8.0, Culture=neutral, PublicKeyToken=2186fa9121ef231d, processorArchitecture=MSIL">
+      <HintPath>..\packages\K4os.Compression.LZ4.1.3.8\lib\net462\K4os.Compression.LZ4.dll</HintPath>
+    </Reference>
+    <Reference Include="K4os.Compression.LZ4.Streams, Version=1.3.8.0, Culture=neutral, PublicKeyToken=2186fa9121ef231d, processorArchitecture=MSIL">
+      <HintPath>..\packages\K4os.Compression.LZ4.Streams.1.3.8\lib\net462\K4os.Compression.LZ4.Streams.dll</HintPath>
+    </Reference>
+    <Reference Include="K4os.Hash.xxHash, Version=1.0.8.0, Culture=neutral, PublicKeyToken=32cd54395057cec3, processorArchitecture=MSIL">
+      <HintPath>..\packages\K4os.Hash.xxHash.1.0.8\lib\net462\K4os.Hash.xxHash.dll</HintPath>
+    </Reference>
+    <Reference Include="MaterialSkin, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\MaterialSkin.0.2.1\lib\MaterialSkin.dll</HintPath>
+    </Reference>
+    <Reference Include="MetroFramework, Version=1.2.0.3, Culture=neutral, PublicKeyToken=5f91a84759bf584a, processorArchitecture=MSIL">
+      <HintPath>..\packages\MetroFramework.RunTime.1.2.0.3\lib\net40-Client\MetroFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="MetroFramework.Design, Version=1.2.0.3, Culture=neutral, PublicKeyToken=5f91a84759bf584a, processorArchitecture=MSIL">
+      <HintPath>..\packages\MetroFramework.Design.1.2.0.3\lib\net40\MetroFramework.Design.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="MetroFramework.Fonts, Version=1.2.0.3, Culture=neutral, PublicKeyToken=5f91a84759bf584a, processorArchitecture=MSIL">
+      <HintPath>..\packages\MetroFramework.Fonts.1.2.0.3\lib\net40\MetroFramework.Fonts.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Bcl.AsyncInterfaces, Version=5.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Bcl.AsyncInterfaces.5.0.0\lib\net461\Microsoft.Bcl.AsyncInterfaces.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.VisualBasic" />
+    <Reference Include="MySql.Data, Version=9.0.0.0, Culture=neutral, PublicKeyToken=c5687fc88969c44d, processorArchitecture=MSIL">
+      <HintPath>..\packages\MySql.Data.9.0.0\lib\net48\MySql.Data.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json, Version=13.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\packages\Newtonsoft.Json.13.0.3\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="PdfSharpCore, Version=1.3.65.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\PdfSharpCore.1.3.65\lib\netstandard2.0\PdfSharpCore.dll</HintPath>
+    </Reference>
+    <Reference Include="PresentationCore" />
+    <Reference Include="PresentationFramework" />
+    <Reference Include="SixLabors.Fonts, Version=1.0.0.0, Culture=neutral, PublicKeyToken=d998eea7b14cab13, processorArchitecture=MSIL">
+      <HintPath>..\packages\SixLabors.Fonts.1.0.0\lib\netstandard2.0\SixLabors.Fonts.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Buffers, Version=4.0.3.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Buffers.4.5.1\lib\net461\System.Buffers.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Configuration.ConfigurationManager, Version=8.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Configuration.ConfigurationManager.8.0.0\lib\net462\System.Configuration.ConfigurationManager.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Core" />
+    <Reference Include="System.Design" />
+    <Reference Include="System.Diagnostics.DiagnosticSource, Version=8.0.0.1, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Diagnostics.DiagnosticSource.8.0.1\lib\net462\System.Diagnostics.DiagnosticSource.dll</HintPath>
+    </Reference>
+    <Reference Include="System.DirectoryServices" />
+    <Reference Include="System.IO.Pipelines, Version=5.0.0.2, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.IO.Pipelines.5.0.2\lib\net461\System.IO.Pipelines.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Management" />
+    <Reference Include="System.Memory, Version=4.0.1.2, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Memory.4.5.5\lib\net461\System.Memory.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Numerics" />
+    <Reference Include="System.Numerics.Vectors, Version=4.1.4.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Numerics.Vectors.4.5.0\lib\net46\System.Numerics.Vectors.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Runtime.CompilerServices.Unsafe, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Runtime.CompilerServices.Unsafe.6.0.0\lib\net461\System.Runtime.CompilerServices.Unsafe.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Threading.Tasks.Extensions, Version=4.2.0.1, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Threading.Tasks.Extensions.4.5.4\lib\net461\System.Threading.Tasks.Extensions.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Transactions" />
+    <Reference Include="System.Windows.Forms.DataVisualization" />
+    <Reference Include="System.Xaml" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Deployment" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+    <Reference Include="UIAutomationProvider" />
+    <Reference Include="WindowsBase" />
+    <Reference Include="WindowsFormsIntegration" />
+    <Reference Include="WinFormAnimation, Version=1.6.0.4, Culture=neutral, PublicKeyToken=310fd07b25df79b3, processorArchitecture=MSIL">
+      <HintPath>..\packages\WinFormAnimation.1.6.0.4\lib\net40\WinFormAnimation.dll</HintPath>
+    </Reference>
+    <Reference Include="ZstdSharp, Version=0.8.0.0, Culture=neutral, PublicKeyToken=8d151af33a4ad5cf, processorArchitecture=MSIL">
+      <HintPath>..\packages\ZstdSharp.Port.0.8.0\lib\net462\ZstdSharp.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="GUI\AIO_Parking_Principal.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="GUI\AIO_Parking_Principal.Designer.cs">
+      <DependentUpon>AIO_Parking_Principal.cs</DependentUpon>
+    </Compile>
+    <Compile Include="GUI\ControlUsuarios\Carrito\PPCanastaArticulos.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="GUI\ControlUsuarios\Carrito\PPCanastaArticulos.Designer.cs">
+      <DependentUpon>PPCanastaArticulos.cs</DependentUpon>
+    </Compile>
+    <Compile Include="GUI\ControlUsuarios\Carrito\PPCarrito.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="GUI\ControlUsuarios\Carrito\PPCarrito.Designer.cs">
+      <DependentUpon>PPCarrito.cs</DependentUpon>
+    </Compile>
+    <Compile Include="GUI\ControlUsuarios\Filtros\PPFiltroHistoricos.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="GUI\ControlUsuarios\Filtros\PPFiltroHistoricos.Designer.cs">
+      <DependentUpon>PPFiltroHistoricos.cs</DependentUpon>
+    </Compile>
+    <Compile Include="GUI\ControlUsuarios\Filtros\PPFiltroNeumatico.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="GUI\ControlUsuarios\Filtros\PPFiltroNeumatico.Designer.cs">
+      <DependentUpon>PPFiltroNeumatico.cs</DependentUpon>
+    </Compile>
+    <Compile Include="GUI\ControlUsuarios\Filtros\PPFiltroServicio.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="GUI\ControlUsuarios\Filtros\PPFiltroServicio.Designer.cs">
+      <DependentUpon>PPFiltroServicio.cs</DependentUpon>
+    </Compile>
+    <Compile Include="GUI\ControlUsuarios\Filtros\PPFiltroUsuario.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="GUI\ControlUsuarios\Filtros\PPFiltroUsuario.Designer.cs">
+      <DependentUpon>PPFiltroUsuario.cs</DependentUpon>
+    </Compile>
+    <Compile Include="GUI\ControlUsuarios\Filtros\PPFiltroVehiculo.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="GUI\ControlUsuarios\Filtros\PPFiltroVehiculo.Designer.cs">
+      <DependentUpon>PPFiltroVehiculo.cs</DependentUpon>
+    </Compile>
+    <Compile Include="GUI\ControlUsuarios\Plazas\PPPiso1.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="GUI\ControlUsuarios\Plazas\PPPiso1.Designer.cs">
+      <DependentUpon>PPPiso1.cs</DependentUpon>
+    </Compile>
+    <Compile Include="GUI\ControlUsuarios\Plazas\PPPiso2.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="GUI\ControlUsuarios\Plazas\PPPiso2.Designer.cs">
+      <DependentUpon>PPPiso2.cs</DependentUpon>
+    </Compile>
+    <Compile Include="GUI\ControlUsuarios\Plazas\PPPlantaBaja.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="GUI\ControlUsuarios\Plazas\PPPlantaBaja.Designer.cs">
+      <DependentUpon>PPPlantaBaja.cs</DependentUpon>
+    </Compile>
+    <Compile Include="GUI\ControlUsuarios\Plazas\PPMenuDesplegable.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="GUI\ControlUsuarios\Plazas\PPMenuDesplegable.Designer.cs">
+      <DependentUpon>PPMenuDesplegable.cs</DependentUpon>
+    </Compile>
+    <Compile Include="GUI\ControlUsuarios\PPBarraBusqueda\PPBarraBusqueda.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="GUI\ControlUsuarios\PPBarraBusqueda\PPBarraBusqueda.Designer.cs">
+      <DependentUpon>PPBarraBusqueda.cs</DependentUpon>
+    </Compile>
+    <Compile Include="GUI\ControlUsuarios\PPClientes.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="GUI\ControlUsuarios\PPClientes.Designer.cs">
+      <DependentUpon>PPClientes.cs</DependentUpon>
+    </Compile>
+    <Compile Include="GUI\ControlUsuarios\PPFacturacion.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="GUI\ControlUsuarios\PPFacturacion.Designer.cs">
+      <DependentUpon>PPFacturacion.cs</DependentUpon>
+    </Compile>
+    <Compile Include="GUI\ControlUsuarios\PPHistoricoClientes.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="GUI\ControlUsuarios\PPHistoricoClientes.Designer.cs">
+      <DependentUpon>PPHistoricoClientes.cs</DependentUpon>
+    </Compile>
+    <Compile Include="GUI\ControlUsuarios\PPHistoricoFacturacion.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="GUI\ControlUsuarios\PPHistoricoFacturacion.Designer.cs">
+      <DependentUpon>PPHistoricoFacturacion.cs</DependentUpon>
+    </Compile>
+    <Compile Include="GUI\ControlUsuarios\PPHistoricoServicios.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="GUI\ControlUsuarios\PPHistoricoServicios.Designer.cs">
+      <DependentUpon>PPHistoricoServicios.cs</DependentUpon>
+    </Compile>
+    <Compile Include="GUI\ControlUsuarios\PPHistoricoVehiculos.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="GUI\ControlUsuarios\PPHistoricoVehiculos.Designer.cs">
+      <DependentUpon>PPHistoricoVehiculos.cs</DependentUpon>
+    </Compile>
+    <Compile Include="GUI\ControlUsuarios\PPVehiculos.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="GUI\ControlUsuarios\PPVehiculos.Designer.cs">
+      <DependentUpon>PPVehiculos.cs</DependentUpon>
+    </Compile>
+    <Compile Include="GUI\ControlUsuarios\PPNeumaticos.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="GUI\ControlUsuarios\PPNeumaticos.Designer.cs">
+      <DependentUpon>PPNeumaticos.cs</DependentUpon>
+    </Compile>
+    <Compile Include="GUI\ControlUsuarios\PPServicios.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="GUI\ControlUsuarios\PPServicios.Designer.cs">
+      <DependentUpon>PPServicios.cs</DependentUpon>
+    </Compile>
+    <Compile Include="GUI\ControlUsuarios\PPUsuarios.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="GUI\ControlUsuarios\PPUsuarios.Designer.cs">
+      <DependentUpon>PPUsuarios.cs</DependentUpon>
+    </Compile>
+    <Compile Include="GUI\Fuentes.cs" />
+    <Compile Include="GUI\Notificaciones\PopUpAll_InOne.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="GUI\Notificaciones\PopUpAll_InOne.Designer.cs">
+      <DependentUpon>PopUpAll_InOne.cs</DependentUpon>
+    </Compile>
+    <Compile Include="GUI\PantallaCarga.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="GUI\PantallaCarga.Designer.cs">
+      <DependentUpon>PantallaCarga.cs</DependentUpon>
+    </Compile>
+    <Compile Include="GUI\PictureBoxCircular.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="GUI\BotonRedondeados.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="GUI\TextBoxBordesRedondeados.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="GUI\TextBoxBordesRedondeados.Designer.cs">
+      <DependentUpon>TextBoxBordesRedondeados.cs</DependentUpon>
+    </Compile>
+    <Compile Include="GUI\Login.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="GUI\Login.Designer.cs">
+      <DependentUpon>Login.cs</DependentUpon>
+    </Compile>
+    <Compile Include="GUI\PanelGradiente.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="GUI\vistas\AltaCliente.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="GUI\vistas\AltaNeumatico.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="GUI\vistas\AltaNeumatico.Designer.cs">
+      <DependentUpon>AltaNeumatico.cs</DependentUpon>
+    </Compile>
+    <Compile Include="GUI\vistas\AltaServicios.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="GUI\vistas\AltaServicios.Designer.cs">
+      <DependentUpon>AltaServicios.cs</DependentUpon>
+    </Compile>
+    <Compile Include="GUI\vistas\AltaUsuario.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="GUI\vistas\AltaUsuario.Designer.cs">
+      <DependentUpon>AltaUsuario.cs</DependentUpon>
+    </Compile>
+    <Compile Include="GUI\vistas\AltaVehiculo.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="GUI\vistas\AltaVehiculo.Designer.cs">
+      <DependentUpon>AltaVehiculo.cs</DependentUpon>
+    </Compile>
+    <Compile Include="GUI\vistas\Estadisticas.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="GUI\vistas\Estadisticas.Designer.cs">
+      <DependentUpon>Estadisticas.cs</DependentUpon>
+    </Compile>
+    <Compile Include="GUI\vistas\Facturación.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="GUI\vistas\Facturación.Designer.cs">
+      <DependentUpon>Facturación.cs</DependentUpon>
+    </Compile>
+    <Compile Include="GUI\vistas\HistoricoFacturacion.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="GUI\vistas\HistoricoFacturacion.Designer.cs">
+      <DependentUpon>HistoricoFacturacion.cs</DependentUpon>
+    </Compile>
+    <Compile Include="GUI\vistas\Historicos.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="GUI\vistas\Historicos.Designer.cs">
+      <DependentUpon>Historicos.cs</DependentUpon>
+    </Compile>
+    <Compile Include="GUI\vistas\HistoricoServicios.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="GUI\vistas\HistoricoServicios.Designer.cs">
+      <DependentUpon>HistoricoServicios.cs</DependentUpon>
+    </Compile>
+    <Compile Include="GUI\vistas\HistoricoVehiculos.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="GUI\vistas\HistoricoVehiculos.Designer.cs">
+      <DependentUpon>HistoricoVehiculos.cs</DependentUpon>
+    </Compile>
+    <Compile Include="GUI\vistas\Home.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="GUI\vistas\Home.Designer.cs">
+      <DependentUpon>Home.cs</DependentUpon>
+    </Compile>
+    <Compile Include="GUI\vistas\InterfazCliente.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="GUI\vistas\InterfazCliente.Designer.cs">
+      <DependentUpon>InterfazCliente.cs</DependentUpon>
+    </Compile>
+    <Compile Include="GUI\vistas\InterfazVehiculo.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="GUI\vistas\InterfazVehiculo.Designer.cs">
+      <DependentUpon>InterfazVehiculo.cs</DependentUpon>
+    </Compile>
+    <Compile Include="GUI\vistas\HistoricoClientes.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="GUI\vistas\HistoricoClientes.Designer.cs">
+      <DependentUpon>HistoricoClientes.cs</DependentUpon>
+    </Compile>
+    <Compile Include="GUI\vistas\MenuPerfil.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="GUI\vistas\MenuPerfil.Designer.cs">
+      <DependentUpon>MenuPerfil.cs</DependentUpon>
+    </Compile>
+    <Compile Include="GUI\vistas\MetodoPago.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="GUI\vistas\MetodoPago.Designer.cs">
+      <DependentUpon>MetodoPago.cs</DependentUpon>
+    </Compile>
+    <Compile Include="GUI\vistas\Neumáticos.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="GUI\vistas\Neumáticos.Designer.cs">
+      <DependentUpon>Neumáticos.cs</DependentUpon>
+    </Compile>
+    <Compile Include="GUI\vistas\Plazas.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="GUI\vistas\Plazas.Designer.cs">
+      <DependentUpon>Plazas.cs</DependentUpon>
+    </Compile>
+    <Compile Include="GUI\vistas\Servicios.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="GUI\vistas\Servicios.Designer.cs">
+      <DependentUpon>Servicios.cs</DependentUpon>
+    </Compile>
+    <Compile Include="GUI\vistas\Usuarios.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="GUI\vistas\Usuarios.Designer.cs">
+      <DependentUpon>Usuarios.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Program.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <EmbeddedResource Include="GUI\AIO_Parking_Principal.resx">
+      <DependentUpon>AIO_Parking_Principal.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="GUI\ControlUsuarios\Carrito\PPCanastaArticulos.resx">
+      <DependentUpon>PPCanastaArticulos.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="GUI\ControlUsuarios\Carrito\PPCarrito.resx">
+      <DependentUpon>PPCarrito.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="GUI\ControlUsuarios\Filtros\PPFiltroHistoricos.resx">
+      <DependentUpon>PPFiltroHistoricos.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="GUI\ControlUsuarios\Filtros\PPFiltroNeumatico.resx">
+      <DependentUpon>PPFiltroNeumatico.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="GUI\ControlUsuarios\Filtros\PPFiltroServicio.resx">
+      <DependentUpon>PPFiltroServicio.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="GUI\ControlUsuarios\Filtros\PPFiltroUsuario.resx">
+      <DependentUpon>PPFiltroUsuario.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="GUI\ControlUsuarios\Filtros\PPFiltroVehiculo.resx">
+      <DependentUpon>PPFiltroVehiculo.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="GUI\ControlUsuarios\Plazas\PPPiso1.resx">
+      <DependentUpon>PPPiso1.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="GUI\ControlUsuarios\Plazas\PPPiso2.resx">
+      <DependentUpon>PPPiso2.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="GUI\ControlUsuarios\Plazas\PPPlantaBaja.resx">
+      <DependentUpon>PPPlantaBaja.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="GUI\ControlUsuarios\Plazas\PPMenuDesplegable.resx">
+      <DependentUpon>PPMenuDesplegable.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="GUI\ControlUsuarios\PPBarraBusqueda\PPBarraBusqueda.resx">
+      <DependentUpon>PPBarraBusqueda.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="GUI\ControlUsuarios\PPClientes.resx">
+      <DependentUpon>PPClientes.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="GUI\ControlUsuarios\PPFacturacion.resx">
+      <DependentUpon>PPFacturacion.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="GUI\ControlUsuarios\PPHistoricoClientes.resx">
+      <DependentUpon>PPHistoricoClientes.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="GUI\ControlUsuarios\PPHistoricoFacturacion.resx">
+      <DependentUpon>PPHistoricoFacturacion.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="GUI\ControlUsuarios\PPHistoricoServicios.resx">
+      <DependentUpon>PPHistoricoServicios.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="GUI\ControlUsuarios\PPHistoricoVehiculos.resx">
+      <DependentUpon>PPHistoricoVehiculos.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="GUI\ControlUsuarios\PPVehiculos.resx">
+      <DependentUpon>PPVehiculos.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="GUI\ControlUsuarios\PPNeumaticos.resx">
+      <DependentUpon>PPNeumaticos.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="GUI\ControlUsuarios\PPServicios.resx">
+      <DependentUpon>PPServicios.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="GUI\ControlUsuarios\PPUsuarios.resx">
+      <DependentUpon>PPUsuarios.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="GUI\Notificaciones\PopUpAll_InOne.resx">
+      <DependentUpon>PopUpAll_InOne.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="GUI\PantallaCarga.resx">
+      <DependentUpon>PantallaCarga.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="GUI\TextBoxBordesRedondeados.resx">
+      <DependentUpon>TextBoxBordesRedondeados.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="GUI\Login.es-UY.resx">
+      <DependentUpon>Login.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="GUI\Login.resx">
+      <DependentUpon>Login.cs</DependentUpon>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </EmbeddedResource>
+    <EmbeddedResource Include="GUI\PanelGradiente.resx">
+      <DependentUpon>PanelGradiente.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="GUI\vistas\AltaCliente.resx">
+      <DependentUpon>AltaCliente.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="GUI\vistas\AltaNeumatico.resx">
+      <DependentUpon>AltaNeumatico.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="GUI\vistas\AltaServicios.resx">
+      <DependentUpon>AltaServicios.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="GUI\vistas\AltaUsuario.resx">
+      <DependentUpon>AltaUsuario.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="GUI\vistas\AltaVehiculo.resx">
+      <DependentUpon>AltaVehiculo.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="GUI\vistas\Estadisticas.resx">
+      <DependentUpon>Estadisticas.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="GUI\vistas\Facturación.resx">
+      <DependentUpon>Facturación.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="GUI\vistas\HistoricoClientes.resx">
+      <DependentUpon>HistoricoClientes.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="GUI\vistas\HistoricoFacturacion.resx">
+      <DependentUpon>HistoricoFacturacion.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="GUI\vistas\Historicos.resx">
+      <DependentUpon>Historicos.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="GUI\vistas\HistoricoServicios.resx">
+      <DependentUpon>HistoricoServicios.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="GUI\vistas\HistoricoVehiculos.resx">
+      <DependentUpon>HistoricoVehiculos.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="GUI\vistas\Home.resx">
+      <DependentUpon>Home.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="GUI\vistas\InterfazCliente.resx">
+      <DependentUpon>InterfazCliente.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="GUI\vistas\InterfazVehiculo.resx">
+      <DependentUpon>InterfazVehiculo.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="GUI\vistas\MenuPerfil.resx">
+      <DependentUpon>MenuPerfil.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="GUI\vistas\MetodoPago.resx">
+      <DependentUpon>MetodoPago.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="GUI\vistas\Neumáticos.resx">
+      <DependentUpon>Neumáticos.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="GUI\vistas\Plazas.resx">
+      <DependentUpon>Plazas.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="GUI\vistas\Servicios.resx">
+      <DependentUpon>Servicios.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="GUI\vistas\Usuarios.resx">
+      <DependentUpon>Usuarios.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <SubType>Designer</SubType>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <None Include="packages.config" />
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+    <EmbeddedResource Include="Resources\Quicksand-Bold.ttf">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Resources\Quicksand-Light.ttf">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Resources\Quicksand-Medium.ttf">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Resources\Quicksand-Regular.ttf">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Resources\Quicksand-SemiBold.ttf">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="logo\" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\1.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\2.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\3.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\4.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\5.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\6.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\7.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\8.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\iconoAnimadoHome2.gif" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\iconoHome28.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\iconoAnimadoHome.gif" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\iconoHomeAnimado.gif" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\moto40.png" />
+    <None Include="Resources\imagenMoto.png" />
+    <None Include="Resources\img\6.png" />
+    <None Include="Resources\img\5.png" />
+    <None Include="Resources\img\4.png" />
+    <None Include="Resources\img\3.png" />
+    <None Include="Resources\img\2.png" />
+    <None Include="Resources\img\1.png" />
+    <None Include="Resources\iconCheck38.png" />
+    <None Include="sonidoNotificaciones\App.config" />
+    <None Include="sonidoNotificaciones\sonidoInfo2.wav" />
+    <None Include="sonidoNotificaciones\sonidoInfo.wav" />
+    <None Include="sonidoNotificaciones\sonidoExito.wav" />
+    <None Include="sonidoNotificaciones\sonidoError.wav" />
+    <None Include="sonidoNotificaciones\sonidoAdvertencia.wav" />
+    <None Include="Resources\ProgressBar200ModoOscuro.gif" />
+    <None Include="Resources\ProgressBar200.gif" />
+    <None Include="Resources\ProgressBar.gif" />
+    <None Include="Resources\imgParkingHome.png" />
+    <None Include="Resources\gifParking.gif" />
+    <None Include="Resources\imgAgregarUsuario440.png" />
+    <None Include="Resources\22.gif" />
+    <None Include="Resources\21.gif" />
+    <None Include="Resources\20.gif" />
+    <None Include="Resources\19.gif" />
+    <None Include="Resources\18.gif" />
+    <None Include="Resources\17.gif" />
+    <None Include="Resources\16.gif" />
+    <None Include="Resources\15.gif" />
+    <None Include="Resources\13.gif" />
+    <None Include="Resources\12.gif" />
+    <None Include="Resources\11.gif" />
+    <None Include="Resources\10.gif" />
+    <None Include="Resources\9.gif" />
+    <None Include="Resources\Sin título-1.png" />
+    <None Include="Resources\Parking-amico %282%29.png" />
+    <None Include="Resources\Add User.gif" />
+    <None Include="img\sombraCuadrado.png" />
+    <None Include="img\wave-haikei.png" />
+    <None Include="img\layered-waves-haikei.png" />
+    <None Include="icon\iconoUsuario24.png" />
+    <None Include="icon\User-Profile-PNG-High-Quality-Image.png" />
+    <None Include="icon\iconoEliminar.png" />
+    <None Include="icon\Edit_icon-icons.com_55921.png" />
+    <None Include="icon\seo-social-web-network-internet_262_icon-icons.com_61518.png" />
+    <None Include="img\imgAgregarUsuario550.png" />
+    <None Include="icon\chevron-down-regular-24.png" />
+    <None Include="icon\iconMjeAdvertencia36.png" />
+    <None Include="icon\iconMjeError36.png" />
+    <None Include="icon\iconMjeErrorGrave36.png" />
+    <None Include="icon\iconMjeExito36.png" />
+    <None Include="icon\iconMjeInfo36.png" />
+    <None Include="img\imgSombraAbajo.png" />
+    <None Include="icon\iconoFiltroChecked20.png" />
+    <None Include="icon\iconoFiltroCheck20.png" />
+    <None Include="icon\iconoFiltroChecked20v.png" />
+    <None Include="icon\iconFiltroChecked20.png" />
+    <None Include="img\autoPlazaHaciaAbajo40.png" />
+    <None Include="img\autoPlazaHaciaArriba40.png" />
+    <None Include="icon\AIOParkingLogo.ico" />
+    <Content Include="AIOParkingLogo.ico" />
+    <Content Include="img\imagenMoto.png" />
+    <Content Include="MetroFramework.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <BootstrapperPackage Include=".NETFramework,Version=v4.8">
+      <Visible>False</Visible>
+      <ProductName>Microsoft .NET Framework 4.8 %28x86 y x64%29</ProductName>
+      <Install>true</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Net.Framework.3.5.SP1">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.5 SP1</ProductName>
+      <Install>false</Install>
+    </BootstrapperPackage>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\DTO\DTO.csproj">
+      <Project>{2fe4e03b-dc0b-420c-8dd2-9e1c59233aeb}</Project>
+      <Name>DTO</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Logica\Logica.csproj">
+      <Project>{79d6223c-3864-43e6-886d-7de476060d7e}</Project>
+      <Name>Logica</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>Este proyecto hace referencia a los paquetes NuGet que faltan en este equipo. Use la restauración de paquetes NuGet para descargarlos. Para obtener más información, consulte http://go.microsoft.com/fwlink/?LinkID=322105. El archivo que falta es {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('..\packages\Blazored.Toast.4.2.1\build\Blazored.Toast.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Blazored.Toast.4.2.1\build\Blazored.Toast.props'))" />
+    <Error Condition="!Exists('..\packages\SixLabors.ImageSharp.3.1.5\build\SixLabors.ImageSharp.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\SixLabors.ImageSharp.3.1.5\build\SixLabors.ImageSharp.props'))" />
+  </Target>
+</Project>

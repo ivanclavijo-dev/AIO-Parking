@@ -1,0 +1,20 @@
+# Visual Studio
+.vs/
+*.user
+*.suo
+
+# Build
+bin/
+obj/
+
+# Paquetes NuGet 
+packages/
+
+# Herramientas locales
+.VSCodeCounter/
+
+# Config real con credenciales 
+**/App.config
+
+Persistencia/app.config
+Persistencia/App.config
