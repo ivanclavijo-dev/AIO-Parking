@@ -3,7 +3,7 @@
 -- Reconstruido a partir de las consultas SQL del proyecto.
 --
 -- Notas:
---  * Los datos personales se guardan cifrados con AES_ENCRYPT, por eso
+--  * Los datos personales se guardan reciberecibecifrados con AES_ENCRYPT, por eso
 --    esas columnas son VARBINARY (cedula, nombre, apellido, telefono,
 --    usuario, matricula).
 --  * Los códigos numéricos (tipo_*, estado_*) se documentan en los

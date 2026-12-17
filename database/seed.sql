@@ -46,13 +46,13 @@ INSERT INTO cliente (cedula_cliente, telefono, estado_cliente) VALUES
 
 -- tipo_vehiculo: 0 Moto, 1 Auto, 2 Camioneta, 3 Camión | tipo_de_cliente: 0 Eventual, 2 Mensual
 INSERT INTO vehiculo (matricula, marca, modelo, tipo_vehiculo, tipo_de_cliente, cedula_cliente, estado_vehiculo) VALUES
- (AES_ENCRYPT('SAB1234', @k), 'Fiat',    'Uno',     1, 0, AES_ENCRYPT('20000001', @k), 0),
- (AES_ENCRYPT('SBC5678', @k), 'Honda',   'Wave',    0, 0, AES_ENCRYPT('20000002', @k), 0),
- (AES_ENCRYPT('SCD9012', @k), 'Ford',    'Ranger',  2, 0, AES_ENCRYPT('20000003', @k), 0);
+ (AES_ENCRYPT('SAB-1234', @k), 'Fiat',    'Uno',     1, 0, AES_ENCRYPT('20000001', @k), 0),
+ (AES_ENCRYPT('SBC-5678', @k), 'Honda',   'Wave',    0, 0, AES_ENCRYPT('20000002', @k), 0),
+ (AES_ENCRYPT('SCD-9012', @k), 'Ford',    'Ranger',  2, 0, AES_ENCRYPT('20000003', @k), 0);
 
 INSERT INTO vehiculo (matricula, marca, modelo, tipo_vehiculo, tipo_de_cliente, cedula_cliente, estado_vehiculo,
                       entrada_estimada, salida_estimada, plaza) VALUES
- (AES_ENCRYPT('SDE3456', @k), 'Chevrolet', 'Onix', 1, 2, AES_ENCRYPT('20000001', @k), 0, '08:00:00', '18:00:00', 1);
+ (AES_ENCRYPT('SDE-3456', @k), 'Chevrolet', 'Onix', 1, 2, AES_ENCRYPT('20000001', @k), 0, '08:00:00', '18:00:00', 1);
 
 -- ---------------------------------------------------------------------
 -- SERVICIOS: 4 tipos x 4 tipos de vehículo
@@ -75,7 +75,7 @@ INSERT INTO servicio (nombre, tipo_servicio, tipo_vehiculo, precio, disponibilid
  ('Balanceo auto',     3, 1, 600, 0, '00:45:00'),
  ('Balanceo camioneta',3, 2, 800, 0, '01:00:00'),
  ('Balanceo camión',   3, 3, 1100, 0, '01:30:00');
-
+vehiculo
 -- ---------------------------------------------------------------------
 -- NEUMÁTICOS (cada uno tiene su servicio tipo 5 = venta de neumático)
 -- marca: código numérico de marca (1, 2, 3)
